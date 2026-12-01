@@ -17,6 +17,7 @@ def load_data(data_files:list):
         validation.to_csv(RAW_DATA_PATH / "validation_split.csv",index=False,encoding="utf-8")
         test.to_csv(RAW_DATA_PATH / "test_split.csv",index=False,encoding="utf-8")
     return train, validation, test
+
 def load_clean_data()->tuple:
     processed_dir = DATA_PATH / "processed"
     return (
