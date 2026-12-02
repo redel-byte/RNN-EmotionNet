@@ -16,7 +16,7 @@ def word_counts(df):
         counter.update(tokens)
     return counter
 
-def vocabulary(df:pd.DataFrame, max_vocab_soze=10_000, special_tokens=["<PAD>", "<UNK>"],):
+def vocabulary(df:pd.DataFrame, max_vocab_soze=20_000, special_tokens=["<PAD>", "<UNK>"],):
     most_common_words = word_counts(df).most_common(max_vocab_soze - len(special_tokens))
     return {
         word: idx
@@ -25,13 +25,9 @@ def vocabulary(df:pd.DataFrame, max_vocab_soze=10_000, special_tokens=["<PAD>", 
 
 def encode_text(text, vocab):
     tokens = tokenize(str(text))
+    return [vocab.get(token, vocab["<UNK>"]) for token in tokens]
 
-    encoded = [
-        vocab.get(token, vocab["<UNK>"])
-        for token in tokens
-    ]
-
-    return encoded
+    
 
 def OneHot_class_weights(df:pd.DataFrame, class_weight="balanced")->tuple:
     y_df = to_categorical(df["label"])
@@ -50,4 +46,8 @@ def tokenize_encode_feature(dfs: dict, vocab) -> dict:
         dfs[name]["encoded"] = dfs[name]["text"].apply(lambda text: encode_text(text, vocab))
         results[name] = dfs[name]
     return results
+
+
+if __name__ == "__main__":
+    pass
 
