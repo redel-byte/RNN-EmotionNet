@@ -29,15 +29,13 @@ def encode_text(text, vocab):
 
     
 
-def OneHot_class_weights(df:pd.DataFrame, class_weight="balanced")->tuple:
-    y_df = to_categorical(df["label"])
+def class_weights(df:pd.DataFrame, class_weight="balanced")->dict:
     class_weights = compute_class_weight(
         class_weight=class_weight,
         classes=np.unique(df["label"]),
         y=df["label"]
     )
-    # sample_weights = class_weights[train["label"].to_numpy()]
-    return y_df, dict(enumerate(class_weights))
+    return dict(enumerate(class_weights))
 
 def tokenize_encode_feature(dfs: dict, vocab) -> dict:
     results = {}
