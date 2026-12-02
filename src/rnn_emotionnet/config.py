@@ -5,6 +5,7 @@ import re
 RAW_DATA_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\data\raw")
 ARTIFACT_FIG_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\artifacts\fig")
 DATA_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\data")
+MODEL_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\model")
 
 
 
