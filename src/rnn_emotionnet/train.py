@@ -1,5 +1,5 @@
 import tensorflow as tf
-from .config import MAX_LEN
+from .config import MAX_LEN,MODEL_PATH
 import pandas as pd
 
 def make_x(frame):
@@ -60,6 +60,13 @@ callbacks = [
         patience=3,
         restore_best_weights=True,
     ),
+    tf.keras.callbacks.ModelCheckpoint(
+        filepath=str(MODEL_PATH / "checkpoints"),
+        monitor="val_accuracy",
+        mode="max",
+        save_best_only=True,
+        verbose=1,
+    ),
     tf.keras.callbacks.ReduceLROnPlateau(
         monitor="val_loss",
         factor=0.5,
@@ -67,3 +74,5 @@ callbacks = [
         min_lr=1e-5,
     ),
 ]
+
+   
