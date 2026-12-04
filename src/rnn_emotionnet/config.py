@@ -1,11 +1,20 @@
 from pathlib import Path
 import re
+from joblib import load
+import numpy as np
+
+
+# -- load datasets
+
+dfs = load(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\artifacts\dfs.joblib")
 
 
 RAW_DATA_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\data\raw")
 ARTIFACT_FIG_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\artifacts\fig")
 DATA_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\data")
 MODEL_PATH = Path(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\model")
+TRAIN_LENGHT = dfs["train"]["encoded"].map(len)
+MAX_LEN = int(np.ceil(TRAIN_LENGHT.quantile(0.95)))
 
 
 
