@@ -1,12 +1,15 @@
 # app.py
-import re
-import numpy as np
+from pathlib import Path
+
 import streamlit as st
 from keras.models import load_model
 from keras.utils import pad_sequences
 from rnn_emotionnet.preprocessing import encode_text
 
-MODEL_PATH = r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\model\lstm.keras"
+ROOT = Path(__file__).resolve().parent
+MODEL_PATH = ROOT / "model" / "tuned_lstm.keras"
+if not MODEL_PATH.exists():
+    MODEL_PATH = ROOT / "model" / "lstm.keras"
 EMOTIONS = ["sadness", "joy", "love", "anger", "fear", "surprise"]
 MAX_LEN = 50  # adjust to whatever your training used
 
@@ -17,7 +20,7 @@ def get_model():
 st.title("💬 EmotionNet — LSTM")
 
 import joblib
-vocab = joblib.load(r"C:\Users\Youcode\Documents\DEV_AI\sprint_1\RNN EmotionNet\artifacts\vocab.joblib")
+vocab = joblib.load(ROOT / "artifacts" / "vocab.joblib")
 
 
 text = st.text_area("Text", "I feel happy and excited!")
